@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+
+</style>
+
+<body>
+    <button id="btn">Click me</button>
+</body>
+<script>
+    const btn = document.getElementById('btn');
+    document.addEventListener('keydown', (events) => {
+        switch (events.key) {
+            case 'a':
+                btn.style.backgroundColor = 'red';
+                break;
+            case 'b':
+                btn.style.backgroundColor = 'blue';
+                break;
+            case 'c':
+                btn.style.backgroundColor = 'green';
+                break;
+            default:
+                btn.style.backgroundColor = '';
+        }
+
+    });
+</script>
+
+</html>

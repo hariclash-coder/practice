@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Export Table to PDF</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+  <table id="recordsTable" border="1">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ajai Munis R K</td>
+        <td>ajaimunis8@gmail.com</td>
+        <td>7010625978</td>
+      </tr>
+      <tr>
+        <td>M Praveen Raj</td>
+        <td>Raj@gmail.com</td>
+        <td>7456465656</td>
+      </tr>
+      <tr>
+        <td>S Sakthi</td>
+        <td>sakthi2gmail.com</td>
+        <td>9324324324</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button onclick="downloadPDF()">Download PDF</button>
+
+  <script>
+    function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.autoTable({ html: '#recordsTable' });
+      doc.save('records.pdf');
+    }
+  </script>
+</body>
+
+</html>

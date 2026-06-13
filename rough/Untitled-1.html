@@ -1,0 +1,105 @@
+<html>
+
+<head>
+    <title ALIGN="CENTER">
+        Personal Information System for students</title>
+    <h1 FACE="ARIAL BLACK" ALIGN="CENTER">
+        <i>Personal Information System for students</i>
+        </h2>
+        <script language="javascript" type="text/javascript">
+            function namevalidate() {
+                var win;
+                win = open("about:blank", "namevalidate", 'menubar,toolbar,location,directories,status,scrollbar,re
+sizable, height = 500, width = 700, scroll = yes')
+win.document.writeln("<html><head><title>REPORT</title></head><body
+bgcolor =#91A2DC > <font face=arial><b><center><h1>RESUME REPORT </center></b></h1>");
+win.document.writeln("<tr>Name :" + document.resume.name.value + "<br>");
+                win.document.writeln("<tr>Address :" + document.resume.addr.value + "<br>");
+                win.document.writeln("Date of Birth :" + document.resume.day.value + "-
+
+"+document.resume.month.value+" - "+document.resume.year.value+" < br > ");
+for (var i = 0; i <= document.resume.sex.length; i++) {
+                    if (document.resume.sex[i].checked) {
+                        win.document.writeln("Gender:" + document.resume.sex[i].value + "<br>"); break;
+                    }
+                }
+                for (var i = 0; i <= document.resume.course.length; i++) {
+                    if (document.resume.course[i].checked) {
+                        win.document.writeln("Qualification :" + document.resume.course[i].value + "<br>"); break;
+                    }
+                }
+                win.document.writeln("University :" + window.document.resume.univer.value + "<br>");
+                win.document.writeln("Nature of Job :" + window.document.resume.job.value + "<br>"); for (var
+                    i = 0; i <= document.resume.mode.length; i++) {
+                    if (document.resume.mode[i].checked) {
+                        win.document.writeln("Mode of Interview :" + document.resume.mode[i].value + "<br>"); break;
+                    }
+                }
+                win.document.writeln("Area of Interest :");
+                var j = "";
+                for (var i = 0; i < document.resume.area.length; i++) {
+                    if (document.resume.area[i].checked) {
+                        j = j + document.resume.area[i].value + ",";
+                    }
+                }
+
+                win.document.writeln(j.substring(0, j.length - 1) + "." + "<br>");
+                win.document.writeln("Technical Skills :");
+                var j = "";
+                for (var i = 0; i < document.resume.area1.length; i++) {
+                    if (document.resume.area1[i].checked) {
+                        j = j + document.resume.area1[i].value + ",";
+
+                    }
+                }
+                win.document.writeln(j.substring(0, j.length - 1) + "." + "<br>");
+                win.document.writeln("File :" + document.resume.file.value + "<br>");
+                win.document.writeln("</font></table></body></html>");
+            }
+        </script>
+</head>
+
+<body bgcolor="lightgreen">
+    <fieldset align=justify>
+        <legend><b>PROFILE DETAILS</b></legend><br>
+        <pre><font face="arial" size=4><form name="resume">
+Name: <input type="text" name="name" text color="red"><br>
+Address: <input type="text" name="addr"><br>
+Date of Birth &nbsp;
+<input type="date" name="dob"><br><br>
+<br><br>
+
+Gender: <input type="radio" name="sex" value="Male">Male
+<input type="radio" name="sex" value="Female">Female
+<br>
+
+Qualification: <input type="radio" name="course" value="UG">UG
+<input type="radio" name="course" value="PG">PG
+<br>
+University: <select name="univer">
+<option value="Anna University">Anna University</option>
+<option value="Pondicherry University">Pondicherry University</option>
+<option value="Annamalai University">Annamalai University</option>
+</select>
+<br>
+Nature of Job: <select name="job">
+<option value="Software Engineer">Software Engineer
+<option value="Software Analyst">Software Analyst
+</select><br>
+Mode of Interview: <input type=radio name="mode" value="Phone">Phone <input type=radio
+name="mode" value="System">System <input type=radio name="mode" value="Walk in">Walk
+in<br>
+Area of Interest: <input type=checkbox name="area" value="OOPS">OOPS
+<input type=checkbox name="area" value="Web Development">Web Development<br>
+Technical Skills: <input type=checkbox name="area1" value="C,C++">C,C++<br>
+<input type=checkbox name="area1" value=Java>Java<br>
+<input type=checkbox name="area1" value="Python">Python<br>
+<input type="button" value="SUBMIT"
+onClick="namevalidate()"> <input type="button" value="CANCEL"><br>
+</form>
+</font>
+</pre>
+    </fieldset>
+</body>
+
+</html>

@@ -37,23 +37,23 @@
                 <center>
                     <h6 style="margin-top: 10px;">Thanking you for registering!</h6>
                 </center>
-<?php
-include 'connection.php';
-$user=$_POST['username'];
-$
-pass1=$_POST['password_new'];
-$pass2=$_POST['confirm_password'];
-if ($pass1 === $pass2) {
-    echo "Passwords match, proceed with registration";
-} else {
-    echo "Passwords do not match";
-}
+                <?php
+                include 'connection.php';
+                $user = $_POST['username'];
 
-$query="INSERT INTO `log`(`userid`, `password`) VALUES ('$user','$pass2')"
-;
+                $pass1 = $_POST['password_new'];
+                $pass2 = $_POST['confirm_password'];
+                if ($pass1 === $pass2) {
+                    echo "Passwords match, proceed with registration";
+                    $query = "INSERT INTO `log`(`userid`, `password`) VALUES ('$user','$pass2')";
+                } else {
+                    echo "Passwords do not match";
+                }
 
-mysqli_query($conn, $query);
-?>
+
+
+                mysqli_query($db, $query);
+                ?>
 
         </div>
 
